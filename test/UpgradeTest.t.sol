@@ -163,7 +163,7 @@ abstract contract UpgradeTest is ProtocolV3TestBase {
   function test_execute_onlyExpectedStorageWrites() external {
     UpgradePayload payload = UpgradePayload(_getTestPayload());
     address pool = address(payload.POOL());
-    IPayloadsControllerCore controller = GovV3Helpers.getPayloadsController(payload.POOL(), block.chainid);
+    IPayloadsControllerCore controller = _getPayloadsController(payload.POOL());
     uint40 payloadId = GovV3Helpers.readyPayload(vm, address(payload), address(controller));
 
     vm.startStateDiffRecording();
@@ -182,7 +182,7 @@ abstract contract UpgradeTest is ProtocolV3TestBase {
 
   function test_executorIsAddressesProviderOwner() external {
     UpgradePayload payload = UpgradePayload(_getTestPayload());
-    IPayloadsControllerCore controller = GovV3Helpers.getPayloadsController(payload.POOL(), block.chainid);
+    IPayloadsControllerCore controller = _getPayloadsController(payload.POOL());
     address executor =
       controller.getExecutorSettingsByAccessControl(PayloadsControllerUtils.AccessControl.Level_1).executor;
 
@@ -679,6 +679,11 @@ abstract contract UpgradeTest is ProtocolV3TestBase {
       if (candidate == selector) return true;
     }
     return false;
+  }
+
+  /// @dev Controller the payload goes through. Markets outside the address book override it.
+  function _getPayloadsController(IPool pool) internal view virtual returns (IPayloadsControllerCore) {
+    return GovV3Helpers.getPayloadsController(pool, block.chainid);
   }
 
   function _getImplementation(address proxy) internal view returns (address) {

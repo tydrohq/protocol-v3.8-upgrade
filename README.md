@@ -49,6 +49,7 @@ v3.8 adds a transient reentrancy guard to the `Pool` ([changelog](lib/aave-v3-or
 | Optimism | 10 | L2 | `make deploy chain=optimism market=Optimism` |
 | Mantle | 5000 | L2 | `make deploy chain=mantle market=Mantle` |
 | Ink | 57073 | L2 | `make deploy chain=ink market=Ink` |
+| Ink Bitwise | 57073 | L2 | `make deploy chain=ink market=InkBitwise` |
 | X Layer | 196 | L2 | `make deploy chain=xLayer market=XLayer` |
 | Linea | 59144 | L2 | `make deploy chain=linea market=Linea` |
 | MegaETH | 4326 | L2 | `make deploy chain=megaeth market=MegaEth` |

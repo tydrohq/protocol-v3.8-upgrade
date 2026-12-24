@@ -52,6 +52,7 @@ import {AaveV3Mantle} from "aave-address-book/AaveV3Mantle.sol";
 import {AaveV3MegaEth} from "aave-address-book/AaveV3MegaEth.sol";
 import {AaveV3XLayer} from "aave-address-book/AaveV3XLayer.sol";
 import {AaveV3Monad} from "aave-address-book/AaveV3Monad.sol";
+import {AaveV3InkWhitelabelBitwise} from "../src/address-book/AaveV3InkWhitelabelBitwise.sol";
 
 import {UpgradePayload} from "../src/UpgradePayload.sol";
 
@@ -113,6 +114,10 @@ library DeploymentLibrary {
 
   function _deployInk() internal returns (address) {
     return _deployL2(AaveV3InkWhitelabel.POOL_ADDRESSES_PROVIDER);
+  }
+
+  function _deployInkBitwise() internal returns (address) {
+    return _deployL2(AaveV3InkWhitelabelBitwise.POOL_ADDRESSES_PROVIDER);
   }
 
   function _deployXLayer() internal returns (address) {
@@ -246,6 +251,12 @@ contract DeployMantle is MantleScript {
 contract DeployInk is InkScript {
   function run() external broadcast {
     DeploymentLibrary._deployInk();
+  }
+}
+
+contract DeployInkBitwise is InkScript {
+  function run() external broadcast {
+    DeploymentLibrary._deployInkBitwise();
   }
 }
 
