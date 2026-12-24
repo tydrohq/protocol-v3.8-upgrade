@@ -30,6 +30,8 @@ library Deployments {
   address public constant MANTLE = 0xf962B22A879B22289604deDBB8Ca6e474De49445;
   // https://explorer.inkonchain.com/address/0xFaE0B8995367351a2c09192A82C85095F10945d2
   address public constant INK = 0xFaE0B8995367351a2c09192A82C85095F10945d2;
+  // Bitwise market on Ink: set once deployed (`make deploy chain=ink market=InkBitwise`)
+  address public constant INK_BITWISE = address(0);
   // https://www.oklink.com/x-layer/address/0xb2e77d98978A15a04BfB15C97d2af6139fc81Fd5
   address public constant XLAYER = 0xb2e77d98978A15a04BfB15C97d2af6139fc81Fd5;
   // https://lineascan.build/address/0xF294041ED1703E9020BB95c41eE2000dE1C690cB
