@@ -15,7 +15,7 @@ import {UpgradeTest, UpgradePayload} from "./UpgradeTest.t.sol";
 import {IPoolRevision} from "../src/interfaces/IPoolRevision.sol";
 import {Deployments} from "../src/Deployments.sol";
 
-contract InkBitwiseTest is UpgradeTest("ink", 64611000) {
+contract InkBitwiseTest is UpgradeTest("ink", 64613010) {
   constructor() {
     NETWORK_SUB_NAME = "Bitwise";
   }

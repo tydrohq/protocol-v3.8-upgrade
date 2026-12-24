@@ -22,7 +22,7 @@
       "oracle": "0x7bDDacD6d785b12b51fd9964da6B00B6E165d1a4",
       "oracleDecimals": 8,
       "oracleDescription": "Capped PST / USDC / USD",
-      "oracleLatestAnswer": "115614003",
+      "oracleLatestAnswer": "115608416",
       "reserveFactor": 1000,
       "supplyCap": 50000000,
       "symbol": "PST",
@@ -54,7 +54,7 @@
       "oracle": "0xB6de730ea6A473b4842d8dAc614DC337f061724d",
       "oracleDecimals": 8,
       "oracleDescription": "Capped sUSDai / USDai / USD",
-      "oracleLatestAnswer": "113464137",
+      "oracleLatestAnswer": "113465105",
       "reserveFactor": 1000,
       "supplyCap": 25000000,
       "symbol": "sUSDai",
@@ -86,7 +86,7 @@
       "oracle": "0xC5bD5B7b5E7150D3f68b4ac100Cc2d166320d952",
       "oracleDecimals": 8,
       "oracleDescription": "Capped mGLOeuro / EUR / USD",
-      "oracleLatestAnswer": "107198296",
+      "oracleLatestAnswer": "107642758",
       "reserveFactor": 1000,
       "supplyCap": 15000000,
       "symbol": "mGLOeuro",
@@ -101,7 +101,7 @@
       "aToken": "0x5470311905521D3d0Cee8DD62aF424b4D52bCf8a",
       "aTokenName": "Aave InkWhitelabelBitwise EURC",
       "aTokenSymbol": "aInkWlBitEURC",
-      "aTokenUnderlyingBalance": "858267887552",
+      "aTokenUnderlyingBalance": "863369987598",
       "borrowCap": 65000000,
       "borrowingEnabled": true,
       "decimals": 6,
@@ -127,7 +127,7 @@
       "variableDebtToken": "0x3F4b525bFa8365Dfaf30b46Be0d39f47A3b6Ae53",
       "variableDebtTokenName": "Aave InkWhitelabelBitwise Variable Debt EURC",
       "variableDebtTokenSymbol": "variableDebtInkWlBitEURC",
-      "virtualBalance": "858267887552"
+      "virtualBalance": "863369987598"
     }
   },
   "strategies": {
