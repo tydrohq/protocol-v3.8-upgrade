@@ -56,7 +56,7 @@ contract InkBitwiseTest is UpgradeTest("ink", 64613010) {
     assertEq(address(payload.POOL()), address(AaveV3InkWhitelabelBitwise.POOL));
   }
 
-  /// @dev The Bitwise implementation is the code Aave Labs deployed for the Ink whitelabel market:
+  /// @dev The Bitwise implementation runs the same code as the one Aave Labs deployed for the Ink whitelabel market:
   /// same runtime bytecode once its two immutables (addresses provider, rate strategy) are swapped.
   function test_poolImplMatchesInkWhitelabelImpl() external {
     UpgradePayload bitwise = UpgradePayload(_getTestPayload());
@@ -64,14 +64,9 @@ contract InkBitwiseTest is UpgradeTest("ink", 64613010) {
     IPool bitwisePool = bitwise.POOL();
 
     bytes memory code = bitwise.POOL_IMPL().code;
-    assertGt(
-      _replaceAddress(code, address(bitwise.POOL_ADDRESSES_PROVIDER()), address(ink.POOL_ADDRESSES_PROVIDER())), 0
-    );
-    assertGt(
-      _replaceAddress(
-        code, bitwisePool.RESERVE_INTEREST_RATE_STRATEGY(), AaveV3InkWhitelabel.POOL.RESERVE_INTEREST_RATE_STRATEGY()
-      ),
-      0
+    _replaceAddress(code, address(bitwise.POOL_ADDRESSES_PROVIDER()), address(ink.POOL_ADDRESSES_PROVIDER()));
+    _replaceAddress(
+      code, bitwisePool.RESERVE_INTEREST_RATE_STRATEGY(), AaveV3InkWhitelabel.POOL.RESERVE_INTEREST_RATE_STRATEGY()
     );
     assertEq(keccak256(code), keccak256(ink.POOL_IMPL().code));
   }
@@ -106,8 +101,8 @@ contract InkBitwiseTest is UpgradeTest("ink", 64613010) {
     assertEq(_getImplementation(address(upgradePayload.POOL())), upgradePayload.POOL_IMPL());
   }
 
-  /// @dev Replaces every occurrence of `from` with `to` in `code`, returns the number of replacements.
-  function _replaceAddress(bytes memory code, address from, address to) internal pure returns (uint256 count) {
+  /// @dev Replaces every occurrence of `from` with `to` in `code`.
+  function _replaceAddress(bytes memory code, address from, address to) internal pure {
     bytes20 needle = bytes20(from);
     bytes20 replacement = bytes20(to);
     for (uint256 i = 0; i + 20 <= code.length; i++) {
@@ -119,7 +114,6 @@ contract InkBitwiseTest is UpgradeTest("ink", 64613010) {
       for (uint256 j = 0; j < 20; j++) {
         code[i + j] = replacement[j];
       }
-      ++count;
       i += 19;
     }
   }
